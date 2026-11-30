@@ -43,6 +43,12 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SWClose.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="SWClose.Designer.cs">
+      <DependentUpon>SWClose.cs</DependentUpon>
+    </Compile>
     <Compile Include="SWLaunchForm.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -61,6 +67,9 @@
     <Service Include="{94E38DFF-614B-4cbd-B67C-F211BB35CE8B}" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="SWClose.resx">
+      <DependentUpon>SWClose.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="SWLaunchForm.resx">
       <DependentUpon>SWLaunchForm.cs</DependentUpon>
     </EmbeddedResource>
