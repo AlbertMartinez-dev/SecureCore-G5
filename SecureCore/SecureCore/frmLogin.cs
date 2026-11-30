@@ -35,8 +35,8 @@ namespace SecureCore
             lblLogin.Visible = true;
             label1.Visible = true;
             label2.Visible = true;
-            btnLogin.Visible = true;
-            btnsortir.Visible = true;
+            swLoginButton1.Visible = true;
+            swLoginButton2.Visible = true;
         }
 
         public void componentsInvisible()
@@ -46,8 +46,8 @@ namespace SecureCore
             lblLogin.Visible = false;
             label1.Visible = false;
             label2.Visible = false;
-            btnLogin.Visible = false;
-            btnsortir.Visible = false;
+            swLoginButton1.Visible = false;
+            swLoginButton2.Visible = false;
         }
 
         private void Login_Load(object sender, EventArgs e)
@@ -86,31 +86,6 @@ namespace SecureCore
             timer.Start();
         }
 
-        private void btnLogin_MouseHover(object sender, EventArgs e)
-        {
-            btnLogin.BackColor = Color.DarkOrange;
-        }
-
-        private void btnLogin_MouseLeave(object sender, EventArgs e)
-        {
-            btnLogin.BackColor = Color.SaddleBrown;
-        }
-
-        private void btnsortir_MouseHover(object sender, EventArgs e)
-        {
-            btnsortir.BackColor = Color.DarkOrange;
-        }
-
-        private void btnsortir_MouseLeave(object sender, EventArgs e)
-        {
-            btnsortir.BackColor = Color.SaddleBrown;
-        }
-
-        private void btnsortir_Click(object sender, EventArgs e)
-        {
-            this.Close();
-        }
-            
         private DataRow ObtenirUsuari(string login)
         {
             Dictionary<string, object> parametres = new Dictionary<string, object>();
@@ -201,7 +176,9 @@ namespace SecureCore
             });
         }
 
-        private void btnLogin_Click(object sender, EventArgs e)
+
+
+        private void swLoginButton1_Click(object sender, EventArgs e)
         {
             try
             {
@@ -238,6 +215,11 @@ namespace SecureCore
             {
                 MessageBox.Show("Error en validar:\n" + ex.Message);
             }
+        }
+
+        private void swLoginButton2_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

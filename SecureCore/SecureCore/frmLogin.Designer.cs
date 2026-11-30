@@ -34,15 +34,15 @@ namespace SecureCore
             this.txtPassword = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
-            this.btnLogin = new System.Windows.Forms.Button();
             this.pnlLogin = new System.Windows.Forms.Panel();
             this.lblLogin = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.pnlFirstLogin = new System.Windows.Forms.Panel();
+            this.swLoginButton2 = new SWControls.SWLoginButton();
+            this.swLoginButton1 = new SWControls.SWLoginButton();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.lblErrorMessage = new System.Windows.Forms.Label();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
-            this.btnsortir = new System.Windows.Forms.Button();
             this.pnlLogin.SuspendLayout();
             this.pnlFirstLogin.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
@@ -53,7 +53,7 @@ namespace SecureCore
             // 
             this.txtUser.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtUser.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtUser.Location = new System.Drawing.Point(100, 99);
+            this.txtUser.Location = new System.Drawing.Point(103, 81);
             this.txtUser.Name = "txtUser";
             this.txtUser.Size = new System.Drawing.Size(174, 30);
             this.txtUser.TabIndex = 1;
@@ -62,7 +62,7 @@ namespace SecureCore
             // 
             this.txtPassword.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtPassword.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtPassword.Location = new System.Drawing.Point(100, 204);
+            this.txtPassword.Location = new System.Drawing.Point(103, 173);
             this.txtPassword.Name = "txtPassword";
             this.txtPassword.Size = new System.Drawing.Size(174, 30);
             this.txtPassword.TabIndex = 2;
@@ -74,7 +74,7 @@ namespace SecureCore
             this.label1.BackColor = System.Drawing.Color.Transparent;
             this.label1.Font = new System.Drawing.Font("Microsoft Tai Le", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.Color.Black;
-            this.label1.Location = new System.Drawing.Point(95, 56);
+            this.label1.Location = new System.Drawing.Point(98, 38);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(79, 30);
             this.label1.TabIndex = 3;
@@ -87,27 +87,11 @@ namespace SecureCore
             this.label2.Cursor = System.Windows.Forms.Cursors.Default;
             this.label2.Font = new System.Drawing.Font("Microsoft Tai Le", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label2.ForeColor = System.Drawing.Color.Black;
-            this.label2.Location = new System.Drawing.Point(95, 158);
+            this.label2.Location = new System.Drawing.Point(98, 127);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(155, 30);
             this.label2.TabIndex = 4;
             this.label2.Text = "Contrassenya";
-            // 
-            // btnLogin
-            // 
-            this.btnLogin.BackColor = System.Drawing.Color.SaddleBrown;
-            this.btnLogin.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnLogin.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnLogin.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.btnLogin.Location = new System.Drawing.Point(7, 278);
-            this.btnLogin.Name = "btnLogin";
-            this.btnLogin.Size = new System.Drawing.Size(152, 42);
-            this.btnLogin.TabIndex = 5;
-            this.btnLogin.Text = "Accedir";
-            this.btnLogin.UseVisualStyleBackColor = false;
-            this.btnLogin.Click += new System.EventHandler(this.btnLogin_Click);
-            this.btnLogin.MouseLeave += new System.EventHandler(this.btnLogin_MouseLeave);
-            this.btnLogin.MouseHover += new System.EventHandler(this.btnLogin_MouseHover);
             // 
             // pnlLogin
             // 
@@ -115,10 +99,11 @@ namespace SecureCore
             this.pnlLogin.Controls.Add(this.lblLogin);
             this.pnlLogin.Controls.Add(this.label3);
             this.pnlLogin.Controls.Add(this.pnlFirstLogin);
+            this.pnlLogin.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlLogin.Font = new System.Drawing.Font("Microsoft Tai Le", 19.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.pnlLogin.Location = new System.Drawing.Point(-2, -2);
+            this.pnlLogin.Location = new System.Drawing.Point(0, 0);
             this.pnlLogin.Name = "pnlLogin";
-            this.pnlLogin.Size = new System.Drawing.Size(449, 519);
+            this.pnlLogin.Size = new System.Drawing.Size(450, 505);
             this.pnlLogin.TabIndex = 6;
             // 
             // lblLogin
@@ -149,24 +134,46 @@ namespace SecureCore
             // 
             // pnlFirstLogin
             // 
+            this.pnlFirstLogin.Controls.Add(this.swLoginButton2);
+            this.pnlFirstLogin.Controls.Add(this.swLoginButton1);
             this.pnlFirstLogin.Controls.Add(this.pictureBox1);
             this.pnlFirstLogin.Controls.Add(this.lblErrorMessage);
             this.pnlFirstLogin.Controls.Add(this.label2);
             this.pnlFirstLogin.Controls.Add(this.pictureBox2);
             this.pnlFirstLogin.Controls.Add(this.txtPassword);
             this.pnlFirstLogin.Controls.Add(this.txtUser);
-            this.pnlFirstLogin.Controls.Add(this.btnLogin);
             this.pnlFirstLogin.Controls.Add(this.label1);
-            this.pnlFirstLogin.Controls.Add(this.btnsortir);
-            this.pnlFirstLogin.Location = new System.Drawing.Point(60, 144);
+            this.pnlFirstLogin.Location = new System.Drawing.Point(50, 144);
             this.pnlFirstLogin.Name = "pnlFirstLogin";
-            this.pnlFirstLogin.Size = new System.Drawing.Size(332, 344);
+            this.pnlFirstLogin.Size = new System.Drawing.Size(336, 344);
             this.pnlFirstLogin.TabIndex = 12;
+            // 
+            // swLoginButton2
+            // 
+            this.swLoginButton2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.swLoginButton2.Location = new System.Drawing.Point(183, 265);
+            this.swLoginButton2.Margin = new System.Windows.Forms.Padding(7, 8, 7, 8);
+            this.swLoginButton2.Name = "swLoginButton2";
+            this.swLoginButton2.Size = new System.Drawing.Size(146, 59);
+            this.swLoginButton2.TabIndex = 13;
+            this.swLoginButton2.TextBoto = "Sortir";
+            this.swLoginButton2.Click += new System.EventHandler(this.swLoginButton2_Click);
+            // 
+            // swLoginButton1
+            // 
+            this.swLoginButton1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.swLoginButton1.Location = new System.Drawing.Point(6, 265);
+            this.swLoginButton1.Margin = new System.Windows.Forms.Padding(7, 8, 7, 8);
+            this.swLoginButton1.Name = "swLoginButton1";
+            this.swLoginButton1.Size = new System.Drawing.Size(146, 59);
+            this.swLoginButton1.TabIndex = 12;
+            this.swLoginButton1.TextBoto = "Accedir";
+            this.swLoginButton1.Click += new System.EventHandler(this.swLoginButton1_Click);
             // 
             // pictureBox1
             // 
             this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
-            this.pictureBox1.Location = new System.Drawing.Point(49, 85);
+            this.pictureBox1.Location = new System.Drawing.Point(52, 67);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(45, 44);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -178,7 +185,7 @@ namespace SecureCore
             this.lblErrorMessage.AutoSize = true;
             this.lblErrorMessage.Font = new System.Drawing.Font("Microsoft Tai Le", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblErrorMessage.ForeColor = System.Drawing.Color.Red;
-            this.lblErrorMessage.Location = new System.Drawing.Point(32, 245);
+            this.lblErrorMessage.Location = new System.Drawing.Point(35, 227);
             this.lblErrorMessage.Name = "lblErrorMessage";
             this.lblErrorMessage.Size = new System.Drawing.Size(275, 30);
             this.lblErrorMessage.TabIndex = 11;
@@ -188,28 +195,12 @@ namespace SecureCore
             // pictureBox2
             // 
             this.pictureBox2.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox2.Image")));
-            this.pictureBox2.Location = new System.Drawing.Point(49, 190);
+            this.pictureBox2.Location = new System.Drawing.Point(52, 159);
             this.pictureBox2.Name = "pictureBox2";
             this.pictureBox2.Size = new System.Drawing.Size(45, 44);
             this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pictureBox2.TabIndex = 10;
             this.pictureBox2.TabStop = false;
-            // 
-            // btnsortir
-            // 
-            this.btnsortir.BackColor = System.Drawing.Color.SaddleBrown;
-            this.btnsortir.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnsortir.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnsortir.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.btnsortir.Location = new System.Drawing.Point(165, 278);
-            this.btnsortir.Name = "btnsortir";
-            this.btnsortir.Size = new System.Drawing.Size(152, 42);
-            this.btnsortir.TabIndex = 7;
-            this.btnsortir.Text = "Sortir";
-            this.btnsortir.UseVisualStyleBackColor = false;
-            this.btnsortir.Click += new System.EventHandler(this.btnsortir_Click);
-            this.btnsortir.MouseLeave += new System.EventHandler(this.btnsortir_MouseLeave);
-            this.btnsortir.MouseHover += new System.EventHandler(this.btnsortir_MouseHover);
             // 
             // frmLogin
             // 
@@ -239,15 +230,15 @@ namespace SecureCore
         private System.Windows.Forms.TextBox txtUser;
         private System.Windows.Forms.TextBox txtPassword;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Button btnLogin;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Panel pnlLogin;
         private System.Windows.Forms.Label lblLogin;
-        private System.Windows.Forms.Button btnsortir;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.PictureBox pictureBox2;
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.Label lblErrorMessage;
         private System.Windows.Forms.Panel pnlFirstLogin;
+        private SWControls.SWLoginButton swLoginButton2;
+        private SWControls.SWLoginButton swLoginButton1;
     }
 }
