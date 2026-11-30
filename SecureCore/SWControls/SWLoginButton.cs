@@ -25,6 +25,8 @@ namespace SWControls
             button1.Margin = Padding.Empty;
             button1.AutoSize = false;
             button1.Font = new Font("Microsoft Tai Le", 17f, FontStyle.Regular);
+
+            button1.Click += (s, e) => this.OnClick(e);
         }
 
         private void button1_MouseHover(object sender, EventArgs e)
