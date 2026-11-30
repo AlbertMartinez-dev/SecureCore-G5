@@ -19,13 +19,12 @@ namespace BaseForms
             InitializeComponent();
         }
 
-        protected string nomTaula;
         protected string query;
         protected DataSet dts;
         protected Boolean EsNou = false;
         protected ComponentDades dades = new ComponentDades();
 
-        public string NomTaula { get; set; }
+        public string nomTaula { get; set; }
 
         private void frmBaseSimple_Load(object sender, EventArgs e)
         {
@@ -53,15 +52,15 @@ namespace BaseForms
 
         protected void CarregarDades()
         {
-            nomTaula = NomTaula;
             query = "select * from " + nomTaula;
             dts = dades.PortarTaula(nomTaula);
             dtgDades.DataSource = dts.Tables[nomTaula];
 
+            ConfigurarGraella();
             FerBinding();
         }
 
-        private void FerBinding()
+        protected void FerBinding()
         {
             foreach (Control item in this.Controls)
             {
@@ -112,6 +111,8 @@ namespace BaseForms
             dts.Tables[nomTaula].Clear();
             dts = dades.PortarTaula(nomTaula);
             dtgDades.DataSource = dts.Tables[nomTaula];
+
+            ConfigurarGraella();
             FerBinding();
         }
 
@@ -129,6 +130,9 @@ namespace BaseForms
                     ctr.Validated -= new System.EventHandler(this.ValidarTextBox);
                 }
             }
+        }
+        protected virtual void ConfigurarGraella()
+        {
         }
     }
 }
