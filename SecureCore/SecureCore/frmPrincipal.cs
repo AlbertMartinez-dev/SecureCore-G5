@@ -49,5 +49,15 @@ namespace SecureCore
         pictureBox1.Height
     );
         }
+
+        private void swClose1_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void swClose1_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }
