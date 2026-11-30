@@ -52,25 +52,42 @@ namespace BaseForms
 
         protected void CarregarDades()
         {
-            query = "select * from " + nomTaula;
-            dts = dades.PortarTaula(nomTaula);
-            dtgDades.DataSource = dts.Tables[nomTaula];
+            try
+            {
+                query = "select * from " + nomTaula;
+                dts = dades.PortarTaula(nomTaula);
+                dtgDades.DataSource = dts.Tables[nomTaula];
 
-            ConfigurarGraella();
-            FerBinding();
+                ConfigurarGraella();
+                FerBinding();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error en carregar les dades: " + ex.Message,
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         protected void FerBinding()
         {
-            foreach (Control item in this.Controls)
+            try
             {
-                if (item is SWTextbox)
+                foreach (Control item in this.Controls)
                 {
-                    SWTextbox ctr = (SWTextbox)item;
-                    ctr.DataBindings.Clear();
-                    ctr.DataBindings.Add("Text", dts.Tables[nomTaula], ctr.CampDB, true, DataSourceUpdateMode.OnValidation);
-                    ctr.Validated += new System.EventHandler(this.ValidarTextBox);
+                    if (item is SWTextbox)
+                    {
+                        SWTextbox ctr = (SWTextbox)item;
+                        ctr.DataBindings.Clear();
+                        ctr.DataBindings.Add("Text", dts.Tables[nomTaula],
+                            ctr.CampDB, true, DataSourceUpdateMode.OnValidation);
+                        ctr.Validated += new System.EventHandler(this.ValidarTextBox);
+                    }
                 }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error en vincular els controls: " + ex.Message,
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -85,50 +102,66 @@ namespace BaseForms
 
         protected void ActualitzarDades()
         {
-            if (EsNou)
+            try
             {
-                DataRow dr = dts.Tables[nomTaula].NewRow();
+                if (EsNou)
+                {
+                    DataRow dr = dts.Tables[nomTaula].NewRow();
+
+                    foreach (Control item in this.Controls)
+                    {
+                        if (item is SWTextbox)
+                        {
+                            SWTextbox ctr = (SWTextbox)item;
+                            dr[ctr.CampDB] = ctr.Text;
+                        }
+                    }
+
+                    dts.Tables[nomTaula].Rows.Add(dr);
+                    EsNou = false;
+                }
+
+                if (dts.HasChanges())
+                {
+                    int result = dades.Actualitzar(query, dts);
+                    MessageBox.Show("Registres modificats: " + result.ToString());
+                }
+
+                dts.Tables[nomTaula].Clear();
+                dts = dades.PortarTaula(nomTaula);
+                dtgDades.DataSource = dts.Tables[nomTaula];
+
+                ConfigurarGraella();
+                FerBinding();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error en actualitzar les dades: " + ex.Message,
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        protected void CrearNouRegistre()
+        {
+            try
+            {
+                EsNou = true;
 
                 foreach (Control item in this.Controls)
                 {
                     if (item is SWTextbox)
                     {
                         SWTextbox ctr = (SWTextbox)item;
-                        dr[ctr.CampDB] = ctr.Text;
+                        ctr.DataBindings.Clear();
+                        ctr.Text = "";
+                        ctr.Validated -= new System.EventHandler(this.ValidarTextBox);
                     }
                 }
-
-                dts.Tables[nomTaula].Rows.Add(dr);
-                EsNou = false;
             }
-
-            if (dts.HasChanges())
+            catch (Exception ex)
             {
-                int result = dades.Actualitzar(query, dts);
-                MessageBox.Show("Registres modificats: " + result.ToString());
-            }
-
-            dts.Tables[nomTaula].Clear();
-            dts = dades.PortarTaula(nomTaula);
-            dtgDades.DataSource = dts.Tables[nomTaula];
-
-            ConfigurarGraella();
-            FerBinding();
-        }
-
-        protected void CrearNouRegistre()
-        {
-            EsNou = true;
-
-            foreach (Control item in this.Controls)
-            {
-                if (item is SWTextbox)
-                {
-                    SWTextbox ctr = (SWTextbox)item;
-                    ctr.DataBindings.Clear();
-                    ctr.Text = "";
-                    ctr.Validated -= new System.EventHandler(this.ValidarTextBox);
-                }
+                MessageBox.Show("Error en crear un nou registre: " + ex.Message,
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
         protected virtual void ConfigurarGraella()
