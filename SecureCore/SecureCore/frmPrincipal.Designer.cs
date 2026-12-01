@@ -88,10 +88,10 @@ namespace SecureCore
             this.panel4.Controls.Add(this.panel6);
             this.panel4.Controls.Add(this.panel5);
             this.panel4.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel4.Location = new System.Drawing.Point(0, 144);
+            this.panel4.Location = new System.Drawing.Point(0, 139);
             this.panel4.Margin = new System.Windows.Forms.Padding(0);
             this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(1062, 375);
+            this.panel4.Size = new System.Drawing.Size(1062, 380);
             this.panel4.TabIndex = 1;
             // 
             // panel6
@@ -104,7 +104,7 @@ namespace SecureCore
             this.panel6.Location = new System.Drawing.Point(179, 22);
             this.panel6.Margin = new System.Windows.Forms.Padding(0);
             this.panel6.Name = "panel6";
-            this.panel6.Size = new System.Drawing.Size(851, 325);
+            this.panel6.Size = new System.Drawing.Size(851, 330);
             this.panel6.TabIndex = 1;
             // 
             // panel5
@@ -120,7 +120,7 @@ namespace SecureCore
             this.panel5.Location = new System.Drawing.Point(0, 0);
             this.panel5.Margin = new System.Windows.Forms.Padding(0);
             this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(147, 375);
+            this.panel5.Size = new System.Drawing.Size(147, 380);
             this.panel5.TabIndex = 0;
             // 
             // button3
@@ -193,7 +193,7 @@ namespace SecureCore
             this.panel1.Controls.Add(this.panel2);
             this.panel1.Cursor = System.Windows.Forms.Cursors.Default;
             this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel1.Location = new System.Drawing.Point(0, 41);
+            this.panel1.Location = new System.Drawing.Point(0, 36);
             this.panel1.Margin = new System.Windows.Forms.Padding(0);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(1062, 103);
@@ -288,12 +288,13 @@ namespace SecureCore
             // 
             // contextMenuStrip1
             // 
+            this.contextMenuStrip1.BackColor = System.Drawing.Color.White;
             this.contextMenuStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.contextMenuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.logoutToolStripMenuItem});
             this.contextMenuStrip1.Name = "contextMenuStrip1";
             this.contextMenuStrip1.RenderMode = System.Windows.Forms.ToolStripRenderMode.Professional;
-            this.contextMenuStrip1.Size = new System.Drawing.Size(126, 28);
+            this.contextMenuStrip1.Size = new System.Drawing.Size(211, 56);
             // 
             // logoutToolStripMenuItem
             // 
@@ -322,7 +323,7 @@ namespace SecureCore
             this.panel7.Location = new System.Drawing.Point(0, 0);
             this.panel7.Margin = new System.Windows.Forms.Padding(0);
             this.panel7.Name = "panel7";
-            this.panel7.Size = new System.Drawing.Size(1062, 41);
+            this.panel7.Size = new System.Drawing.Size(1062, 36);
             this.panel7.TabIndex = 2;
             // 
             // swClose1
