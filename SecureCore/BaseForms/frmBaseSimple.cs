@@ -28,6 +28,7 @@ namespace BaseForms
 
         private void frmBaseSimple_Load(object sender, EventArgs e)
         {
+            dades.Connectar();
             CarregarDades();
         }
 
