@@ -12,6 +12,18 @@ namespace SecureCore
 {
     public partial class frmSplashScreen : Form
     {
+
+        private string[] missatges =
+       {
+            "Iniciant SecureCore...",
+            "Carregant components...",
+            "Conectant a la base de dades...",
+            "Estat conexió...",
+            "Preparant entorn..."
+        };
+
+
+        private int indexMissatge = 0;
         public frmSplashScreen()
         {
 
@@ -28,6 +40,8 @@ namespace SecureCore
             pgbSplash.Maximum = 100;
             pgbSplash.Value = 0;
 
+            lblPercentatge.Text = "0%";
+            lblEstat.Text = missatges[0];
 
             timer1.Interval = 70;
 
@@ -44,7 +58,25 @@ namespace SecureCore
         {
             if (pgbSplash.Value < pgbSplash.Maximum)
             {
-                pgbSplash.Value += 1;
+                pgbSplash.Value++;
+
+                int porcentaje = (int)(
+                    (double)pgbSplash.Value / pgbSplash.Maximum * 100
+                );
+
+                lblPercentatge.Text = porcentaje + "%";
+
+                
+                int I = Math.Min(
+                    porcentaje / 17,
+                    missatges.Length - 1
+                );
+
+                if (I != indexMissatge)
+                {
+                    indexMissatge = I;
+                    lblEstat.Text = missatges[indexMissatge];
+                }
             }
             else
             {
