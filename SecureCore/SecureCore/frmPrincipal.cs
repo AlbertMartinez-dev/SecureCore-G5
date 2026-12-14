@@ -59,5 +59,12 @@ namespace SecureCore
         {
 
         }
+
+        private void button4_Click(object sender, EventArgs e)
+        {
+            UserRanks.frmURanks frm = new UserRanks.frmURanks();
+
+            frm.Show();
+        }
     }
 }

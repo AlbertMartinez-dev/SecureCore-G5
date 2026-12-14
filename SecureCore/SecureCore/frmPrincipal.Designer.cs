@@ -53,6 +53,7 @@ namespace SecureCore
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.panel7 = new System.Windows.Forms.Panel();
             this.swClose1 = new SWControls.SWClose();
+            this.button4 = new System.Windows.Forms.Button();
             this.tableLayoutPanel1.SuspendLayout();
             this.panel4.SuspendLayout();
             this.panel5.SuspendLayout();
@@ -110,6 +111,7 @@ namespace SecureCore
             // panel5
             // 
             this.panel5.BackColor = System.Drawing.Color.MidnightBlue;
+            this.panel5.Controls.Add(this.button4);
             this.panel5.Controls.Add(this.button3);
             this.panel5.Controls.Add(this.button2);
             this.panel5.Controls.Add(this.button1);
@@ -128,7 +130,7 @@ namespace SecureCore
             this.button3.BackColor = System.Drawing.Color.LightSkyBlue;
             this.button3.ForeColor = System.Drawing.Color.Black;
             this.button3.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button3.Location = new System.Drawing.Point(-6, 296);
+            this.button3.Location = new System.Drawing.Point(-6, 327);
             this.button3.Name = "button3";
             this.button3.Size = new System.Drawing.Size(153, 41);
             this.button3.TabIndex = 4;
@@ -140,7 +142,7 @@ namespace SecureCore
             this.button2.BackColor = System.Drawing.Color.LightSkyBlue;
             this.button2.ForeColor = System.Drawing.Color.Black;
             this.button2.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button2.Location = new System.Drawing.Point(-6, 229);
+            this.button2.Location = new System.Drawing.Point(-6, 268);
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(153, 41);
             this.button2.TabIndex = 3;
@@ -152,7 +154,7 @@ namespace SecureCore
             this.button1.BackColor = System.Drawing.Color.LightSkyBlue;
             this.button1.ForeColor = System.Drawing.Color.Black;
             this.button1.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button1.Location = new System.Drawing.Point(-6, 163);
+            this.button1.Location = new System.Drawing.Point(-6, 199);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(153, 41);
             this.button1.TabIndex = 2;
@@ -294,7 +296,7 @@ namespace SecureCore
             this.logoutToolStripMenuItem});
             this.contextMenuStrip1.Name = "contextMenuStrip1";
             this.contextMenuStrip1.RenderMode = System.Windows.Forms.ToolStripRenderMode.Professional;
-            this.contextMenuStrip1.Size = new System.Drawing.Size(211, 56);
+            this.contextMenuStrip1.Size = new System.Drawing.Size(126, 28);
             // 
             // logoutToolStripMenuItem
             // 
@@ -336,6 +338,19 @@ namespace SecureCore
             this.swClose1.Size = new System.Drawing.Size(29, 41);
             this.swClose1.TabIndex = 0;
             this.swClose1.Click += new System.EventHandler(this.swClose1_Click);
+            // 
+            // button4
+            // 
+            this.button4.BackColor = System.Drawing.Color.LightSkyBlue;
+            this.button4.ForeColor = System.Drawing.Color.Black;
+            this.button4.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.button4.Location = new System.Drawing.Point(-6, 143);
+            this.button4.Name = "button4";
+            this.button4.Size = new System.Drawing.Size(153, 41);
+            this.button4.TabIndex = 5;
+            this.button4.Text = "UserRanks";
+            this.button4.UseVisualStyleBackColor = false;
+            this.button4.Click += new System.EventHandler(this.button4_Click);
             // 
             // frmPrincipal
             // 
@@ -390,6 +405,7 @@ namespace SecureCore
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Panel panel7;
         private SWControls.SWClose swClose1;
+        private System.Windows.Forms.Button button4;
     }
 }
 
