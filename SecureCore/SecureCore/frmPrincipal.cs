@@ -66,5 +66,12 @@ namespace SecureCore
 
             frm.Show();
         }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            UserCategories.frmUserCategories frm = new UserCategories.frmUserCategories();
+
+            frm.Show();
+        }
     }
 }
