@@ -90,6 +90,8 @@ namespace SecureCore
                 MessageBox.Show("Error en obrir el formulari: " + ex.Message,
                     "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
         private void button4_Click(object sender, EventArgs e)
         {
             UserRanks.frmURanks frm = new UserRanks.frmURanks();
