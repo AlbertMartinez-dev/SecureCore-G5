@@ -17,6 +17,13 @@ namespace UserCategories
             nomTaula = "UserCategories";
         }
 
+        protected override void ConfigurarGraella()
+        {
+            dtgDades.Columns["idUserCategory"].Visible = false;
+
+            dtgDades.Columns["CodeUserCategory"].HeaderText = "Codi";
+            dtgDades.Columns["DescUserCategory"].HeaderText = "Descripció";
+            dtgDades.Columns["AccessLevel"].HeaderText = "Nivell d'accés";
         }
     }
 }
