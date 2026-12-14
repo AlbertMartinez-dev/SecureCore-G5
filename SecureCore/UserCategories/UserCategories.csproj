@@ -42,8 +42,33 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="frmUserCategories.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmUserCategories.Designer.cs">
+      <DependentUpon>frmUserCategories.cs</DependentUpon>
+    </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Service Include="{94E38DFF-614B-4cbd-B67C-F211BB35CE8B}" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BaseForms\BaseForms.csproj">
+      <Project>{A13F3C60-BA6B-4BE4-A387-48D998B86828}</Project>
+      <Name>BaseForms</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\DataAccess\DataAccess.csproj">
+      <Project>{E4B22E71-C0BB-4A8E-BDA8-8984CD0BD63B}</Project>
+      <Name>DataAccess</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\SWControls\SWControls.csproj">
+      <Project>{5105CE86-77DF-439D-9EFD-3FD2BC4B5B5E}</Project>
+      <Name>SWControls</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="frmUserCategories.resx">
+      <DependentUpon>frmUserCategories.cs</DependentUpon>
+    </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
