@@ -110,6 +110,10 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\BaseForms\BaseForms.csproj">
+      <Project>{a13f3c60-ba6b-4be4-a387-48d998b86828}</Project>
+      <Name>BaseForms</Name>
+    </ProjectReference>
     <ProjectReference Include="..\DataAccess\DataAccess.csproj">
       <Project>{e4b22e71-c0bb-4a8e-bda8-8984cd0bd63b}</Project>
       <Name>DataAccess</Name>
@@ -118,9 +122,16 @@
       <Project>{5105CE86-77DF-439D-9EFD-3FD2BC4B5B5E}</Project>
       <Name>SWControls</Name>
     </ProjectReference>
+    <ProjectReference Include="..\UserRanks\UserRanks.csproj">
+      <Project>{eaff9964-30b5-4983-9b4a-7746f392f35d}</Project>
+      <Name>UserRanks</Name>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\Padawans Programmers_ Batalla Cósmica.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\SecureCoreSplashScreen.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
