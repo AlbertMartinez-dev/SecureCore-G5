@@ -7,6 +7,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.IO;
+using System.Reflection;
 
 namespace SecureCore
 {
@@ -58,6 +60,36 @@ namespace SecureCore
         private void swClose1_Load(object sender, EventArgs e)
         {
 
+        }
+
+        private void btnUsers_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                string ruta = Path.Combine(
+                    AppDomain.CurrentDomain.BaseDirectory, "Users.dll");
+
+                Assembly ensamblat = Assembly.LoadFrom(ruta);
+
+                Type tipus = ensamblat.GetType("Users.frmUsers");
+
+                Form formulari = (Form)Activator.CreateInstance(tipus);
+
+                panel6.Controls.Clear();
+
+                formulari.TopLevel = false;
+                formulari.FormBorderStyle = FormBorderStyle.None;
+                formulari.Dock = DockStyle.Fill;
+
+                panel6.Controls.Add(formulari);
+
+                formulari.Show();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error en obrir el formulari: " + ex.Message,
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }

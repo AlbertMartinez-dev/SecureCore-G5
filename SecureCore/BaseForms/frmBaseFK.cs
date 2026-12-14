@@ -47,6 +47,8 @@ namespace BaseForms
        
         private void frmBaseFK_Load(object sender, EventArgs e)
         {
+            dades.Connectar();
+            CarregarForanies();
             CarregarDades();
         }
 
@@ -82,6 +84,17 @@ namespace BaseForms
                             ctr.CampDB, true, DataSourceUpdateMode.OnValidation);
                         ctr.Validated += new System.EventHandler(this.ValidarTextBox);
                     }
+                    if (item is ComboBox)
+                    {
+                        ComboBox cmb = (ComboBox)item;
+
+                        string campFK = cmb.ValueMember;
+
+                        cmb.DataBindings.Clear();
+
+                        cmb.DataBindings.Add("SelectedValue", dts.Tables[nomTaula],
+                            campFK, true, DataSourceUpdateMode.OnPropertyChanged);
+                    }
                 }
             }
             catch (Exception ex)
@@ -115,11 +128,27 @@ namespace BaseForms
                             SWTextbox ctr = (SWTextbox)item;
                             dr[ctr.CampDB] = ctr.Text;
                         }
+                        if (item is ComboBox)
+                        {
+                            ComboBox cmb = (ComboBox)item;
+                            string campFK = cmb.ValueMember;
+
+                            if (cmb.SelectedValue != null)
+                            {
+                                dr[campFK] = cmb.SelectedValue;
+                            } 
+                            else
+                            {
+                                dr[campFK] = DBNull.Value;
+                            }
+                        }
                     }
 
                     dts.Tables[nomTaula].Rows.Add(dr);
                     EsNou = false;
                 }
+
+                this.BindingContext[dts.Tables[nomTaula]].EndCurrentEdit();
 
                 if (dts.HasChanges())
                 {
@@ -156,6 +185,14 @@ namespace BaseForms
                         ctr.Text = "";
                         ctr.Validated -= new System.EventHandler(this.ValidarTextBox);
                     }
+
+                    if (item is ComboBox)
+                    {
+                        ComboBox cmb = (ComboBox)item;
+
+                        cmb.DataBindings.Clear();
+                        cmb.SelectedIndex = -1;
+                    }
                 }
             }
             catch (Exception ex)
@@ -166,6 +203,32 @@ namespace BaseForms
         }
         protected virtual void ConfigurarGraella()
         {
+        }
+
+        protected void CarregarForanies()
+        {
+            try
+            {
+                foreach (Control item in this.Controls)
+                {
+                    if (item is ComboBox && item.Tag != null)
+                    {
+                        ComboBox cmb = (ComboBox)item;
+
+                        string nomForania = cmb.Tag.ToString();
+
+                        DataSet dtsForania = dades.PortarTaula(nomForania);
+
+                        cmb.DataSource = dtsForania.Tables[nomForania];
+                        cmb.DropDownStyle = ComboBoxStyle.DropDownList;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error en carregar les taules foranes: " + ex.Message,
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }

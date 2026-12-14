@@ -110,6 +110,10 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\BaseForms\BaseForms.csproj">
+      <Project>{a13f3c60-ba6b-4be4-a387-48d998b86828}</Project>
+      <Name>BaseForms</Name>
+    </ProjectReference>
     <ProjectReference Include="..\DataAccess\DataAccess.csproj">
       <Project>{e4b22e71-c0bb-4a8e-bda8-8984cd0bd63b}</Project>
       <Name>DataAccess</Name>
