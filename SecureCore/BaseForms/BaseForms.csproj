@@ -42,6 +42,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="frmBaseFK.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmBaseFK.Designer.cs">
+      <DependentUpon>frmBaseFK.cs</DependentUpon>
+    </Compile>
     <Compile Include="frmBaseSimple.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -62,6 +68,9 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="frmBaseFK.resx">
+      <DependentUpon>frmBaseFK.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmBaseSimple.resx">
       <DependentUpon>frmBaseSimple.cs</DependentUpon>
     </EmbeddedResource>
