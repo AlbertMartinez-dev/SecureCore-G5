@@ -35,6 +35,7 @@ namespace SecureCore
             this.panel4 = new System.Windows.Forms.Panel();
             this.panel6 = new System.Windows.Forms.Panel();
             this.panel5 = new System.Windows.Forms.Panel();
+            this.button4 = new System.Windows.Forms.Button();
             this.button3 = new System.Windows.Forms.Button();
             this.button2 = new System.Windows.Forms.Button();
             this.button1 = new System.Windows.Forms.Button();
@@ -53,7 +54,6 @@ namespace SecureCore
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.panel7 = new System.Windows.Forms.Panel();
             this.swClose1 = new SWControls.SWClose();
-            this.button4 = new System.Windows.Forms.Button();
             this.tableLayoutPanel1.SuspendLayout();
             this.panel4.SuspendLayout();
             this.panel5.SuspendLayout();
@@ -125,6 +125,19 @@ namespace SecureCore
             this.panel5.Size = new System.Drawing.Size(147, 380);
             this.panel5.TabIndex = 0;
             // 
+            // button4
+            // 
+            this.button4.BackColor = System.Drawing.Color.LightSkyBlue;
+            this.button4.ForeColor = System.Drawing.Color.Black;
+            this.button4.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.button4.Location = new System.Drawing.Point(-6, 143);
+            this.button4.Name = "button4";
+            this.button4.Size = new System.Drawing.Size(153, 41);
+            this.button4.TabIndex = 5;
+            this.button4.Text = "UserRanks";
+            this.button4.UseVisualStyleBackColor = false;
+            this.button4.Click += new System.EventHandler(this.button4_Click);
+            // 
             // button3
             // 
             this.button3.BackColor = System.Drawing.Color.LightSkyBlue;
@@ -148,6 +161,7 @@ namespace SecureCore
             this.button2.TabIndex = 3;
             this.button2.Text = "Planets";
             this.button2.UseVisualStyleBackColor = false;
+            this.button2.Click += new System.EventHandler(this.button2_Click);
             // 
             // button1
             // 
@@ -339,19 +353,6 @@ namespace SecureCore
             this.swClose1.Size = new System.Drawing.Size(29, 41);
             this.swClose1.TabIndex = 0;
             this.swClose1.Click += new System.EventHandler(this.swClose1_Click);
-            // 
-            // button4
-            // 
-            this.button4.BackColor = System.Drawing.Color.LightSkyBlue;
-            this.button4.ForeColor = System.Drawing.Color.Black;
-            this.button4.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.button4.Location = new System.Drawing.Point(-6, 143);
-            this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(153, 41);
-            this.button4.TabIndex = 5;
-            this.button4.Text = "UserRanks";
-            this.button4.UseVisualStyleBackColor = false;
-            this.button4.Click += new System.EventHandler(this.button4_Click);
             // 
             // frmPrincipal
             // 

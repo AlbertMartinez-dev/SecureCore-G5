@@ -38,20 +38,23 @@ namespace BaseForms
             // dtgDades
             // 
             this.dtgDades.AllowUserToAddRows = false;
+            this.dtgDades.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.dtgDades.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dtgDades.Location = new System.Drawing.Point(12, 171);
+            this.dtgDades.Location = new System.Drawing.Point(12, 232);
             this.dtgDades.Name = "dtgDades";
             this.dtgDades.ReadOnly = true;
             this.dtgDades.RowHeadersWidth = 51;
             this.dtgDades.RowTemplate.Height = 24;
-            this.dtgDades.Size = new System.Drawing.Size(776, 267);
+            this.dtgDades.Size = new System.Drawing.Size(855, 268);
             this.dtgDades.TabIndex = 0;
             // 
             // btnNou
             // 
-            this.btnNou.Location = new System.Drawing.Point(602, 138);
+            this.btnNou.Location = new System.Drawing.Point(665, 194);
             this.btnNou.Name = "btnNou";
-            this.btnNou.Size = new System.Drawing.Size(85, 27);
+            this.btnNou.Size = new System.Drawing.Size(98, 32);
             this.btnNou.TabIndex = 1;
             this.btnNou.Text = "Nou";
             this.btnNou.UseVisualStyleBackColor = true;
@@ -59,9 +62,9 @@ namespace BaseForms
             // 
             // btnActualitzar
             // 
-            this.btnActualitzar.Location = new System.Drawing.Point(693, 138);
+            this.btnActualitzar.Location = new System.Drawing.Point(769, 194);
             this.btnActualitzar.Name = "btnActualitzar";
-            this.btnActualitzar.Size = new System.Drawing.Size(85, 27);
+            this.btnActualitzar.Size = new System.Drawing.Size(98, 32);
             this.btnActualitzar.TabIndex = 2;
             this.btnActualitzar.Text = "Actualitzar";
             this.btnActualitzar.UseVisualStyleBackColor = true;
@@ -71,10 +74,11 @@ namespace BaseForms
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.ClientSize = new System.Drawing.Size(879, 512);
             this.Controls.Add(this.btnActualitzar);
             this.Controls.Add(this.btnNou);
             this.Controls.Add(this.dtgDades);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "frmBaseSimple";
             this.Text = "frmBaseSimple";
             this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.frmBaseSimple_FormClosed);

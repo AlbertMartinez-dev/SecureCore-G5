@@ -78,7 +78,6 @@ namespace SecureCore
                 panel6.Controls.Clear();
 
                 formulari.TopLevel = false;
-                formulari.FormBorderStyle = FormBorderStyle.None;
                 formulari.Dock = DockStyle.Fill;
 
                 panel6.Controls.Add(formulari);
@@ -97,6 +96,35 @@ namespace SecureCore
             UserRanks.frmURanks frm = new UserRanks.frmURanks();
 
             frm.Show();
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                string ruta = Path.Combine(
+                    AppDomain.CurrentDomain.BaseDirectory, "Planets.dll");
+
+                Assembly ensamblat = Assembly.LoadFrom(ruta);
+
+                Type tipus = ensamblat.GetType("Planets.frmPlanets");
+
+                Form formulari = (Form)Activator.CreateInstance(tipus);
+
+                panel6.Controls.Clear();
+
+                formulari.TopLevel = false;
+                formulari.Dock = DockStyle.Fill;
+
+                panel6.Controls.Add(formulari);
+
+                formulari.Show();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error en obrir el formulari: " + ex.Message,
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }
