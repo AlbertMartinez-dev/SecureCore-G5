@@ -16,5 +16,13 @@ namespace SpaceShipCategories
 
             nomTaula = "SpaceShipCategories";
         }
+
+        protected override void ConfigurarGraella()
+        {
+            dtgDades.Columns["idSpaceShipCategory"].Visible = false;
+
+            dtgDades.Columns["CodeSpaceShipCategory"].HeaderText = "Codi";
+            dtgDades.Columns["DescSpaceShipCategory"].HeaderText = "Descripció";
+        }
     }
 }
