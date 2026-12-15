@@ -23,6 +23,7 @@ namespace BaseForms
         protected DataSet dts;
         protected Boolean EsNou = false;
         protected ComponentDades dades = new ComponentDades();
+        protected Dictionary<string, string> campsFK = new Dictionary<string, string>();
 
         public string nomTaula { get; set; }
 
@@ -90,6 +91,11 @@ namespace BaseForms
 
                         string campFK = cmb.ValueMember;
 
+                        if (campsFK.ContainsKey(cmb.Name))
+                        {
+                            campFK = campsFK[cmb.Name];
+                        }
+
                         cmb.DataBindings.Clear();
 
                         cmb.DataBindings.Add("SelectedValue", dts.Tables[nomTaula],
@@ -132,6 +138,10 @@ namespace BaseForms
                         {
                             ComboBox cmb = (ComboBox)item;
                             string campFK = cmb.ValueMember;
+                            if (campsFK.ContainsKey(cmb.Name))
+                            {
+                                campFK = campsFK[cmb.Name];
+                            }
 
                             if (cmb.SelectedValue != null)
                             {

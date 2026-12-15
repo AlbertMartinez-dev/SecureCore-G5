@@ -38,18 +38,22 @@ namespace BaseForms
             // dtgDades
             // 
             this.dtgDades.AllowUserToAddRows = false;
+            this.dtgDades.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.dtgDades.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dtgDades.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dtgDades.Location = new System.Drawing.Point(12, 188);
+            this.dtgDades.Location = new System.Drawing.Point(12, 238);
             this.dtgDades.Name = "dtgDades";
             this.dtgDades.ReadOnly = true;
             this.dtgDades.RowHeadersWidth = 51;
             this.dtgDades.RowTemplate.Height = 24;
-            this.dtgDades.Size = new System.Drawing.Size(776, 250);
+            this.dtgDades.Size = new System.Drawing.Size(847, 267);
             this.dtgDades.TabIndex = 0;
             // 
             // btnNou
             // 
-            this.btnNou.Location = new System.Drawing.Point(606, 152);
+            this.btnNou.Location = new System.Drawing.Point(677, 202);
             this.btnNou.Name = "btnNou";
             this.btnNou.Size = new System.Drawing.Size(88, 30);
             this.btnNou.TabIndex = 1;
@@ -59,7 +63,7 @@ namespace BaseForms
             // 
             // btnActualitzar
             // 
-            this.btnActualitzar.Location = new System.Drawing.Point(700, 152);
+            this.btnActualitzar.Location = new System.Drawing.Point(771, 202);
             this.btnActualitzar.Name = "btnActualitzar";
             this.btnActualitzar.Size = new System.Drawing.Size(88, 30);
             this.btnActualitzar.TabIndex = 2;
@@ -71,10 +75,11 @@ namespace BaseForms
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.ClientSize = new System.Drawing.Size(871, 517);
             this.Controls.Add(this.btnActualitzar);
             this.Controls.Add(this.btnNou);
             this.Controls.Add(this.dtgDades);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "frmBaseFK";
             this.Text = "frmBaseFK";
             this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.frmBaseFK_FormClosed);
@@ -85,9 +90,8 @@ namespace BaseForms
         }
 
         #endregion
-
-        private System.Windows.Forms.DataGridView dtgDades;
         private System.Windows.Forms.Button btnNou;
         private System.Windows.Forms.Button btnActualitzar;
+        protected System.Windows.Forms.DataGridView dtgDades;
     }
 }
