@@ -85,9 +85,8 @@ namespace BaseForms
         }
 
         #endregion
-
-        protected System.Windows.Forms.DataGridView dtgDades;
         private System.Windows.Forms.Button btnNou;
         private System.Windows.Forms.Button btnActualitzar;
+        protected System.Windows.Forms.DataGridView dtgDades;
     }
 }
